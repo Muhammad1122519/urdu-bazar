@@ -1,0 +1,88 @@
+/* TASK 1: Yeh line sabse zaroori hai – box model ka overflow khatam */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;   /* <--- YEH ADD KARNA THA */
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;  /* fallback serif font */
+    background-color: #f4f1ea;
+    overflow-x: hidden;
+    line-height: 1.6;
+    color: #333;
+}
+
+.navbar {
+    background: #2c3e50;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    margin: 0;
+}
+
+.navbar a {
+    color: #f1c40f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+/* TASK 2: Fancy heading with Google Font */
+.fancy-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #8e44ad;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Book container – ab padding ke bawajood overflow nahi karega */
+.book-container {
+    width: 100%;
+    max-width: 1200px;          /* zyada wide screen pe bhi control rahega */
+    margin: 0 auto;             /* center karega */
+    padding: 50px 30px;         /* safe padding */
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* thodi depth */
+}
+
+/* TASK 3: Newspaper style – 3 columns */
+.long-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    column-count: 3;            /* 3 columns */
+    column-gap: 40px;           /* columns ke beech space */
+    column-rule: 1px solid #ddd; /* beech mein line (optional lekin acha lagta hai) */
+}
+
+/* Responsive – chhoti screen pe columns kam kar do */
+@media (max-width: 900px) {
+    .long-text {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .long-text {
+        column-count: 1;        /* mobile pe single column */
+    }
+    
+    .fancy-heading {
+        font-size: 2.5rem;
+    }
+    
+    .book-container {
+        padding: 30px 15px;
+    }
+}
